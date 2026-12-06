@@ -1,14 +1,14 @@
 # revops_warehouse
 
-A dbt + Snowflake warehouse modeling B2B SaaS CRM, billing, and product telemetry data into a star schema for revenue reporting and account health tracking.
+A dbt + Snowflake data warehouse modeling B2B SaaS CRM, billing, and product usage data into a star schema for revenue reporting and account health tracking.
 
-## Overview
-This project models four raw source tables (`sf_accounts`, `sf_opportunities`, `stripe_invoices`, and `product_events`) across staging, intermediate, and mart layers to solve a few common RevOps data issues:
+## Business Problem
+In B2B SaaS, Sales, Finance, and Product teams often report conflicting numbers because customer data lives in disconnected systems:
+* **Duplicate CRM accounts** split a single customer's pipeline and revenue across multiple Salesforce records.
+* **Self-serve Stripe invoices** often lack a Salesforce Account ID, leaving paid revenue unattributed to accounts.
+* **Raw product usage logs** sit in nested JSON, making it hard for Customer Success to spot inactive accounts before renewal.
 
-* **Duplicate CRM accounts:** Multiple Salesforce account records sharing the same `website_domain` are deduplicated to a single `master_account_id` (`ORDER BY created_at ASC, account_id ASC`).
-* **Unlinked billing records:** Stripe invoices missing a `crm_account_id` fall back to matching on `customer_domain = website_domain` and get flagged via `is_domain_matched`.
-* **Nested product logs:** Raw JSON payloads (`VARIANT`) in `product_events` are parsed into typed columns in staging.
-* **Negative opportunity amounts:** Standardized using `abs(amount)` in staging while preserving an audit flag (`had_negative_amount_flag`).
+This project resolves those identities into a single `dim_accounts` dimension and combines pipeline, billing, and usage into an `account_health` mart so GTM teams can track net ARR and flag churn risk early.
 
 ## Lineage
 
