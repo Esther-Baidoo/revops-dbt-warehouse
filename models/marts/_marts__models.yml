@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: dim_accounts
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null
+      - name: website_domain
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_opportunities
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - unique
+          - not_null
+      - name: account_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_accounts')
+                field: account_id
+
+
+  - name: fct_invoices
+    columns:
+      - name: invoice_id
+        data_tests:
+          - unique
+          - not_null
+      - name: account_id
+        data_tests:
+          - relationships:
+               arguments:
+                to: ref('dim_accounts')
+                field: account_id
+
+  - name: fct_product_usage
+    columns:
+      - name: event_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: account_health
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null
+      - name: account_health_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Healthy', 'At Risk - Low Usage', 'At Risk - Billing']
