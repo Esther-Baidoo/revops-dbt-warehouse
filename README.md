@@ -4,8 +4,8 @@ A dbt + Snowflake data warehouse modeling B2B SaaS CRM, billing, and product usa
 
 ## Business Problem
 In B2B SaaS, Sales, Finance, and Product teams often report conflicting numbers because customer data lives in disconnected systems:
-* **Duplicate CRM accounts** split a single customer's pipeline and revenue across multiple Salesforce records.
-* **Self-serve Stripe invoices** often lack a Salesforce Account ID, leaving paid revenue unattributed to accounts.
+* **Duplicate CRM accounts** split a single customer's pipeline and revenue across multiple simulated CRM records.
+* **Self-serve invoices** often lack an Account ID, leaving paid revenue unattributed to accounts.
 * **Raw product usage logs** sit in nested JSON, making it hard for Customer Success to spot inactive accounts before renewal.
 
 This project resolves those identities into a single `dim_accounts` dimension and combines pipeline, billing, and usage into an `account_health` mart so GTM teams can track net ARR and flag churn risk early.
